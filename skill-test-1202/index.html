@@ -75,6 +75,10 @@ body.light .cards .card.orange,body.light .cards .card.red,body.light .cards .ca
 .intro-mobile-tip{display:none}@media(max-width:800px){.intro-slide .intro-cards .card{padding:14px}.intro-slide .intro-cards .card h2{min-height:36px;margin:0 0 8px 45px;display:flex;align-items:center}.intro-slide .intro-cards .card::before{top:12px;left:12px}.intro-slide .intro-canva{margin:0;width:100%}.intro-mobile-tip{display:block;margin:10px 2px 0;font-size:.85rem;line-height:1.5;color:var(--text)}}
 .slide.active{animation:none!important}.effect-zoom .slide.active:not(.zoom-ghost){position:relative;z-index:2}
 /* 2026 視覺與閱讀優化：原有教材與互動保持不變。 */
+/* 此資源的來源縮圖為空白，保留文字與開啟入口。 */
+.card[data-post-id="post_do3MQJdA6AxkW15w"] .preview,.blocked-preview img[src*="post_do3MQJdA6AxkW15w"]{display:none!important}
+.preview-unavailable{color:var(--muted);font-size:.9rem;line-height:1.5;margin:8px 0}
+
 .cards .card:not(:has(h2)) .card-kind{display:block;min-height:30px;margin-bottom:8px;padding-top:5px}
 
 header{height:auto;min-height:60px;gap:10px;padding:8px 22px;z-index:20}
@@ -145,6 +149,7 @@ document.querySelector('#effect').addEventListener('change',clearZoom);slides.fo
 document.querySelectorAll('.cards .card').forEach(card=>{
  const kind=card.classList.contains('blue')?'工具':card.classList.contains('red')?'範例':card.classList.contains('green')?'實作':'資料';
  const badge=document.createElement('span');badge.className='card-kind';badge.textContent=kind;card.prepend(badge);
+ if(card.dataset.postId==='post_do3MQJdA6AxkW15w'){const notice=document.createElement('p');notice.className='preview-unavailable';notice.textContent='此資源無可用縮圖，請開啟網站查看。';card.querySelector('.preview')?.after(notice)}
  const body=card.querySelector('.body');
  if(body && body.textContent.trim().length>110 && !body.closest('details')){const fold=document.createElement('details');fold.className='instruction-fold';const summary=document.createElement('summary');summary.textContent='展開完整文字';body.before(fold);fold.append(summary,body);fold.addEventListener('toggle',updateScrollHints)}
 
